@@ -1,0 +1,81 @@
+/* Reset เบื้องต้น */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+}
+
+/* Navbar พื้นฐาน */
+.navbar {
+  display: flex;
+  justify-content: space-between; /* ชิดซ้ายและขวา */
+  align-items: center;
+  background-color: #333;
+  padding: 0 20px;
+  height: 60px;
+  color: #fff;
+  position: relative;
+}
+
+.navbar .brand {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+/* ลิงก์เมนู */
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+  transition: max-height 0.3s ease-in-out; /* สำหรับ transition เมื่อเปิด/ปิดเมนู */
+}
+
+.nav-links li a {
+  text-decoration: none;
+  color: white;
+  padding: 8px 12px;
+  transition: background 0.3s;
+}
+
+.nav-links li a:hover {
+  background-color: #555;
+  border-radius: 4px;
+}
+
+/* Hamburger สำหรับหน้าจอเล็ก */
+.hamburger {
+  display: none;
+  font-size: 2rem;
+  cursor: pointer;
+}
+
+/* Media Queries สำหรับหน้าจอเล็ก */
+@media screen and (max-width: 768px) {
+  .hamburger {
+    display: block;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    width: 100%;
+    max-height: 0; /* เริ่มซ่อนเมนู */
+    overflow: hidden;
+    background-color: #333;
+    position: absolute;
+    top: 60px;
+    left: 0;
+  }
+
+  .nav-links li {
+    text-align: center;
+    padding: 10px 0;
+  }
+
+  .nav-links.show {
+    max-height: 500px; /* ปรับให้เพียงพอสำหรับรายการเมนูทั้งหมด */
+  }
+}
